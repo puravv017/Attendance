@@ -31,14 +31,6 @@
   letter-spacing: 0.01em;
 }
 
-.sidebar-brand-sub {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(231, 224, 204, 0.55);
-  margin-top: 2px;
-}
-
 .sidebar-nav {
   display: flex;
   flex-direction: column;
@@ -59,12 +51,6 @@
   transition: background 0.15s ease, color 0.15s ease;
 }
 
-.sidebar-tab-index {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: rgba(231, 224, 204, 0.4);
-}
-
 .sidebar-tab:hover {
   background: rgba(231, 224, 204, 0.06);
   color: var(--paper-light);
@@ -72,9 +58,5 @@
 
 .sidebar-tab-active {
   background: rgba(156, 122, 46, 0.22);
-  color: var(--brass-light);
-}
-
-.sidebar-tab-active .sidebar-tab-index {
   color: var(--brass-light);
 }

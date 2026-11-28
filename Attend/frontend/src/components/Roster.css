@@ -3,6 +3,7 @@
   gap: 10px;
   margin-bottom: 28px;
   flex-wrap: wrap;
+  align-items: flex-end;
 }
 
 .add-form input {
@@ -13,7 +14,8 @@
   border: 1.5px solid var(--rule);
   background: var(--paper-light);
   color: var(--ink);
-  min-width: 200px;
+  min-width: 0;
+  width: 100%;
 }
 
 .btn-primary {
@@ -52,31 +54,17 @@
   background: var(--absent-bg);
 }
 
-.roster-table {
-  border-top: 1px solid var(--rule);
+.add-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
 }
 
-.roster-head {
-  display: grid;
-  grid-template-columns: 1fr 1fr 90px;
-  padding: 10px 4px;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--ink-soft);
-  border-bottom: 1px solid var(--rule);
-}
-
-.roster-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr 90px;
+.archive-filter {
+  display: flex;
   align-items: center;
-  padding: 13px 4px;
-  border-bottom: 1px dashed var(--rule);
+  gap: 8px;
+  width: fit-content;
+  margin-bottom: 12px;
   font-size: 14px;
-}
-
-.roster-group-tag {
-  color: var(--ink-soft);
-  font-size: 12.5px;
 }

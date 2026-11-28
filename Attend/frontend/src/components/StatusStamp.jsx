@@ -1,35 +1,16 @@
-import { useState } from "react";
+import { STATUS_LABELS } from "../attendance.js";
 import "./StatusStamp.css";
 
-const LABELS = {
-  present: "Present",
-  late: "Late",
-  excused: "Excused",
-  absent: "Absent",
-};
-
-export default function StatusStamp({ status, active, onClick }) {
-  const [justStamped, setJustStamped] = useState(false);
-
-  const handleClick = () => {
-    onClick(status);
-    setJustStamped(true);
-    setTimeout(() => setJustStamped(false), 260);
-  };
-
+export default function StatusStamp({ status, active, disabled, onClick }) {
   return (
     <button
       type="button"
-      className={
-        "stamp" +
-        ` stamp-${status}` +
-        (active ? " stamp-active" : "") +
-        (justStamped ? " stamp-pop" : "")
-      }
-      onClick={handleClick}
+      className={`stamp stamp-${status}${active ? " stamp-active" : ""}`}
+      disabled={disabled}
+      onClick={() => onClick(status)}
       aria-pressed={active}
     >
-      {LABELS[status]}
+      {STATUS_LABELS[status]}
     </button>
   );
 }

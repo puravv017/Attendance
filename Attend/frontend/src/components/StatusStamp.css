@@ -10,7 +10,7 @@
   background: transparent;
   color: var(--ink-soft);
   cursor: pointer;
-  transition: transform 0.12s ease, border-color 0.15s ease, color 0.15s ease,
+  transition: border-color 0.15s ease, color 0.15s ease,
     background 0.15s ease;
 }
 
@@ -41,20 +41,4 @@
   background: var(--absent-bg);
   border-color: var(--absent);
   color: var(--absent);
-}
-
-.stamp-pop {
-  animation: stamp-down 0.26s ease;
-}
-
-@keyframes stamp-down {
-  0% {
-    transform: scale(1) rotate(0deg);
-  }
-  35% {
-    transform: scale(0.88) rotate(-6deg);
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-  }
 }
