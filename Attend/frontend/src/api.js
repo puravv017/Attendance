@@ -1,38 +1,39 @@
-const BASE = "/api";
+const BASE = (import.meta.env.VITE_API_BASE || "/api").replace(/\/$/, "");
 
-async function request(path, options = {}) {
-  const res = await fetch(`${BASE}${path}`, {
-    headers: { "Content-Type": "application/json" },
-    ...options,
-  });
-  if (!res.ok) {
-    const body = await res.json().catch(() => ({}));
-    throw new Error(body.error || `Request failed: ${res.status}`);
+async function request(path, { method = "GET", body, signal } = {}) {
+  let response;
+  try {
+    response = await fetch(BASE + path, {
+      method,
+      signal,
+      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch (error) {
+    if (error.name === "AbortError") throw error;
+    throw new Error("Could not connect to the attendance server.");
   }
-  if (res.status === 204) return null;
-  return res.json();
+
+  if (response.status === 204) return null;
+  const data = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(data?.error || "Request failed (" + response.status + ").");
+  if (data === null) throw new Error("The attendance server returned an invalid response.");
+  return data;
 }
 
 export const api = {
-  getPeople: () => request("/people"),
-  addPerson: (name, group) =>
-    request("/people", { method: "POST", body: JSON.stringify({ name, group }) }),
-  deletePerson: (id) => request(`/people/${id}`, { method: "DELETE" }),
+  getPeople: (signal) => request("/people?includeArchived=true", { signal }),
+  addPerson: (person) => request("/people", { method: "POST", body: person }),
+  editPerson: (id, person) => request("/people/" + id, { method: "PATCH", body: person }),
+  archivePerson: (id) => request("/people/" + id, { method: "DELETE" }),
+  restorePerson: (id) => request("/people/" + id + "/restore", { method: "POST" }),
 
-  getAttendanceForDate: (date) => request(`/attendance?date=${date}`),
+  getAttendance: (date, signal) => request("/attendance?" + new URLSearchParams({ date }), { signal }),
   markAttendance: (personId, date, status) =>
-    request("/attendance", {
-      method: "POST",
-      body: JSON.stringify({ personId, date, status }),
-    }),
+    request("/attendance", { method: "POST", body: { personId, date, status } }),
+  clearAttendance: (personId, date) =>
+    request("/attendance?" + new URLSearchParams({ personId, date }), { method: "DELETE" }),
 
-  getHistory: ({ personId, from, to } = {}) => {
-    const params = new URLSearchParams();
-    if (personId) params.set("personId", personId);
-    if (from) params.set("from", from);
-    if (to) params.set("to", to);
-    return request(`/attendance/history?${params.toString()}`);
-  },
-
-  getStats: () => request("/stats"),
+  getHistory: (filters, signal) => request("/attendance/history?" + new URLSearchParams(filters), { signal }),
+  getStats: (date, signal) => request("/stats?" + new URLSearchParams({ date }), { signal }),
 };

@@ -5,6 +5,7 @@
 
 .app-main {
   flex: 1;
+  min-width: 0;
   background: var(--paper);
   background-image: linear-gradient(
     to bottom,
@@ -14,4 +15,93 @@
   );
   background-size: 100% 48px;
   overflow-y: auto;
+}
+
+.page {
+  max-width: 1000px;
+  margin-inline: auto;
+  padding: 36px clamp(16px, 4vw, 44px) 60px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.page-title {
+  margin: 0;
+  font: 600 clamp(1.65rem, 4vw, 2rem) var(--font-display);
+}
+
+.muted {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.error-text {
+  color: var(--absent);
+  font-size: 13px;
+  background: var(--absent-bg);
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.error-text p {
+  margin: 0 0 6px;
+}
+
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.records {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--rule);
+}
+
+.records th,
+.records td {
+  text-align: left;
+  padding: 12px 8px;
+  overflow-wrap: anywhere;
+}
+
+.records th {
+  font-size: 12px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--rule);
+}
+
+.records td {
+  font-size: 14px;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .app-shell { flex-direction: column; }
+  .app-shell .sidebar { width: 100%; padding: 12px 0; }
+  .app-shell .sidebar-brand { padding: 0 16px 10px; margin-bottom: 8px; }
+  .app-shell .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
+  .app-shell .sidebar-tab { padding: 8px; }
+  .page { padding-top: 24px; }
 }
