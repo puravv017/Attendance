@@ -1,0 +1,60 @@
+.stamp {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--rule);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, color 0.15s ease,
+    background 0.15s ease;
+}
+
+.stamp:hover {
+  border-color: var(--brass);
+  color: var(--ink);
+}
+
+.stamp-active.stamp-present {
+  background: var(--present-bg);
+  border-color: var(--present);
+  color: var(--present);
+}
+
+.stamp-active.stamp-late {
+  background: var(--late-bg);
+  border-color: var(--late);
+  color: var(--late);
+}
+
+.stamp-active.stamp-excused {
+  background: var(--excused-bg);
+  border-color: var(--excused);
+  color: var(--excused);
+}
+
+.stamp-active.stamp-absent {
+  background: var(--absent-bg);
+  border-color: var(--absent);
+  color: var(--absent);
+}
+
+.stamp-pop {
+  animation: stamp-down 0.26s ease;
+}
+
+@keyframes stamp-down {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  35% {
+    transform: scale(0.88) rotate(-6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}

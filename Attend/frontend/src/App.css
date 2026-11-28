@@ -1,0 +1,17 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  background: var(--paper);
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 47px,
+    rgba(30, 42, 56, 0.05) 48px
+  );
+  background-size: 100% 48px;
+  overflow-y: auto;
+}
